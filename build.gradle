@@ -1,19 +1,12 @@
 plugins {
-    id 'java'
+    id 'com.company.spring-boot-app' // ✅ 우리가 만들 플러그인
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    mavenCentral()
-}
+group = 'com.company'
+version = '0.0.1-SNAPSHOT'
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-}
-
-test {
-    useJUnitPlatform()
+    // 의존성은 카탈로그로 호출
+    implementation(libs.spring.boot.starter.web)
+    testImplementation(libs.spring.boot.starter.test)
 }

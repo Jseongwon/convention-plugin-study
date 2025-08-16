@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: convention-plugin-study
+server:
+  port: 8080

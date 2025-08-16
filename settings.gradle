@@ -1,1 +1,22 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+//    versionCatalogs {
+//        libs {
+//            from(files('gradle/libs.versions.toml')) // ✅ 한 번만!
+//        }
+//    }
+}
+
 rootProject.name = 'convention-plugin-study'
+includeBuild('build-logic')   // ✅ 컨벤션 플러그인 포함 빌드 활성화
