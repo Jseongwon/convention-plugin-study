@@ -1,0 +1,25 @@
+plugins {
+    id 'com.company.spring-boot-app'  // 커스텀 컨벤션 플러그인
+}
+
+group = 'com.company.example'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+// 서비스 고유 의존성 (부트 스타터는 컨벤션/의존성관리로 정리)
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'   // 웹이 필요하면 -web
+    // 예시 추가
+    // implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'com.google.guava:guava:33.2.1-jre'
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+}
+
+// mainClass를 명시하면 발견 실패를 원천 차단
+tasks.named('bootJar') {
+    mainClass = 'com.company.example.ExampleConsumerApplication'
+}

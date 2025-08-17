@@ -1,33 +1,14 @@
-plugins {
-    id 'groovy'               // 플러그인 구현을 Groovy로 작성
-    id 'java-gradle-plugin'   // Gradle 플러그인 개발
-}
-
-group = 'com.company.buildlogic'
-version = '0.1.0'
-
-repositories {
-    gradlePluginPortal()
-    mavenCentral()
-}
-
-// 플러그인 구현 시 필요한 플러그인 의존성들 (컴파일용)
+plugins { id 'groovy-gradle-plugin' }
+repositories { gradlePluginPortal(); mavenCentral() }
 dependencies {
-    implementation localGroovy()
-    implementation gradleApi()
-
-    // Spring Boot / Dependency Management Gradle 플러그인
-    implementation 'org.springframework.boot:spring-boot-gradle-plugin:3.5.4'
-    implementation 'io.spring.gradle:dependency-management-plugin:1.1.6'
+    // BootJar 타입 등 컴파일시에만 필요
+    compileOnly 'org.springframework.boot:spring-boot-gradle-plugin:3.5.4'
 }
-
 gradlePlugin {
     plugins {
-        register('springBootAppConvention') {
+        springBootAppConvention {
             id = 'com.company.spring-boot-app'
             implementationClass = 'com.company.SpringBootAppConventionPlugin'
-            displayName = 'Spring Boot App Convention'
-            description = 'Java 21 toolchain, Boot, dependency-management, tests, layered jar'
         }
     }
 }
